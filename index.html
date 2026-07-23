@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sagar Singh — Data Analyst</title>
+<meta name="description" content="Sagar Singh — Data Analyst portfolio. SQL, Python, Power BI projects across e-commerce, lending, and mobility data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #12161C;
+    --bg-elevated: #1B212B;
+    --bg-elevated-2: #212836;
+    --border: #2A303A;
+    --text: #E9EBEE;
+    --text-muted: #8B93A1;
+    --text-dim: #5D6572;
+    --amber: #E8A93B;
+    --teal: #4FB8AF;
+    --red: #E2694B;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(18,22,28,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .nav-logo{
+    font-family:var(--font-mono);
+    font-size:14px;
+    color:var(--amber);
+    letter-spacing:0.02em;
+  }
+  .nav-links{ display:flex; gap:28px; list-style:none; }
+  .nav-links a{
+    font-size:14px; color:var(--text-muted); font-weight:500;
+    transition:color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{ color:var(--text); }
+  .nav-links a:focus-visible{ outline:2px solid var(--amber); outline-offset:4px; border-radius:2px; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:96px 0 80px;
+    border-bottom:1px solid var(--border);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap:56px;
+    align-items:start;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--teal);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:18px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{
+    content:''; width:6px; height:6px; border-radius:50%;
+    background:var(--teal); box-shadow:0 0 0 3px rgba(79,184,175,0.18);
+  }
+  .hero h1{
+    font-family:var(--font-display);
+    font-size:clamp(40px, 5.5vw, 58px);
+    font-weight:700;
+    line-height:1.05;
+    letter-spacing:-0.01em;
+    margin-bottom:16px;
+  }
+  .hero h1 span{ color:var(--amber); }
+  .hero-role{
+    font-family:var(--font-mono);
+    font-size:15px;
+    color:var(--text-muted);
+    margin-bottom:24px;
+  }
+  .hero-summary{
+    font-size:16px;
+    color:var(--text-muted);
+    max-width:480px;
+    margin-bottom:32px;
+  }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:11px 20px;
+    font-family:var(--font-mono);
+    font-size:13px;
+    font-weight:500;
+    border-radius:6px;
+    border:1px solid var(--border);
+    transition:border-color 0.2s, background 0.2s, transform 0.15s;
+  }
+  .btn-primary{ background:var(--amber); color:#14161A; border-color:var(--amber); }
+  .btn-primary:hover{ transform:translateY(-1px); background:#f0b752; }
+  .btn-secondary{ color:var(--text); }
+  .btn-secondary:hover{ border-color:var(--teal); color:var(--teal); }
+  .btn:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+
+  /* ---------- QUERY CONSOLE (signature element) ---------- */
+  .console{
+    background:var(--bg-elevated);
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 20px 60px -20px rgba(0,0,0,0.5);
+  }
+  .console-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:12px 16px;
+    background:var(--bg-elevated-2);
+    border-bottom:1px solid var(--border);
+  }
+  .console-dot{ width:9px; height:9px; border-radius:50%; }
+  .console-dot:nth-child(1){ background:#E2694B; }
+  .console-dot:nth-child(2){ background:#E8A93B; }
+  .console-dot:nth-child(3){ background:#4FB8AF; }
+  .console-title{
+    margin-left:8px;
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--text-dim);
+  }
+  .console-body{
+    padding:20px 20px 8px;
+    font-family:var(--font-mono);
+    font-size:13.5px;
+    min-height:280px;
+  }
+  .console-line{ color:var(--text-muted); white-space:pre-wrap; }
+  .console-kw{ color:var(--teal); }
+  .console-str{ color:var(--amber); }
+  .cursor{
+    display:inline-block; width:7px; height:15px;
+    background:var(--amber); vertical-align:middle;
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+  .console-result{
+    margin-top:16px;
+    border-top:1px solid var(--border);
+    padding-top:14px;
+    opacity:0;
+    transition:opacity 0.6s ease;
+  }
+  .console-result.show{ opacity:1; }
+  .result-row{
+    display:flex; justify-content:space-between;
+    padding:7px 0;
+    font-size:13px;
+    border-bottom:1px dashed var(--border);
+  }
+  .result-row:last-child{ border-bottom:none; }
+  .result-key{ color:var(--text-muted); }
+  .result-val{ color:var(--text); font-weight:600; }
+  .result-val.amber{ color:var(--amber); }
+  .result-val.teal{ color:var(--teal); }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{ padding:80px 0; border-bottom:1px solid var(--border); }
+  section:last-of-type{ border-bottom:none; }
+  .section-head{ margin-bottom:44px; }
+  .section-tag{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--teal);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:10px;
+    display:block;
+  }
+  .section-title{
+    font-family:var(--font-display);
+    font-size:clamp(26px, 3vw, 34px);
+    font-weight:600;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:28px;
+  }
+  .skill-group{
+    background:var(--bg-elevated);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:22px;
+  }
+  .skill-group h3{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--amber);
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    margin-bottom:14px;
+  }
+  .skill-tags{ display:flex; flex-wrap:wrap; gap:8px; }
+  .skill-tag{
+    font-size:13px;
+    color:var(--text-muted);
+    background:var(--bg-elevated-2);
+    border:1px solid var(--border);
+    border-radius:5px;
+    padding:5px 10px;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .project-row{
+    display:grid;
+    grid-template-columns: 120px 1fr;
+    gap:32px;
+    padding:32px 0;
+    border-top:1px solid var(--border);
+  }
+  .project-row:first-of-type{ border-top:1px solid var(--border); }
+  .project-id{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--text-dim);
+    padding-top:4px;
+  }
+  .project-id .n{ color:var(--amber); font-weight:600; }
+  .project-tools{
+    margin-top:10px;
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .project-tools span{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--text-dim);
+  }
+  .project-title{
+    font-family:var(--font-display);
+    font-size:20px;
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .project-links{ display:inline-flex; gap:14px; margin-top:6px; flex-wrap:wrap; }
+  .project-links a{
+    font-family:var(--font-mono); font-size:12px;
+    color:var(--teal); border-bottom:1px solid transparent;
+    transition:border-color 0.2s;
+  }
+  .project-links a:hover, .project-links a:focus-visible{ border-color:var(--teal); }
+  .details-btn{
+    font-family:var(--font-mono); font-size:12px;
+    color:var(--amber); background:none; border:none;
+    border-bottom:1px solid transparent;
+    cursor:pointer; padding:0;
+    transition:border-color 0.2s;
+  }
+  .details-btn:hover, .details-btn:focus-visible{ border-color:var(--amber); outline:none; }
+
+  /* ---------- MODAL ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; z-index:100;
+    background:rgba(8,10,13,0.75);
+    display:none;
+    align-items:flex-start;
+    justify-content:center;
+    padding:48px 20px;
+    overflow-y:auto;
+  }
+  .modal-overlay.open{ display:flex; }
+  .modal-box{
+    background:var(--bg-elevated);
+    border:1px solid var(--border);
+    border-radius:12px;
+    max-width:720px;
+    width:100%;
+    box-shadow:0 30px 80px -20px rgba(0,0,0,0.6);
+  }
+  .modal-header{
+    display:flex; align-items:flex-start; justify-content:space-between;
+    gap:16px;
+    padding:24px 28px;
+    border-bottom:1px solid var(--border);
+    position:sticky; top:0;
+    background:var(--bg-elevated);
+    border-radius:12px 12px 0 0;
+  }
+  .modal-heading{ font-family:var(--font-display); font-size:22px; font-weight:600; }
+  .modal-close{
+    font-family:var(--font-mono); font-size:13px;
+    color:var(--text-muted); background:none; border:1px solid var(--border);
+    border-radius:6px; padding:6px 10px; cursor:pointer;
+    transition:color 0.2s, border-color 0.2s;
+    flex-shrink:0;
+  }
+  .modal-close:hover, .modal-close:focus-visible{ color:var(--text); border-color:var(--teal); outline:none; }
+  .modal-body{ padding:24px 28px 32px; }
+  .modal-body h4{
+    font-family:var(--font-mono); font-size:12px; letter-spacing:0.06em;
+    text-transform:uppercase; color:var(--teal);
+    margin:26px 0 10px;
+  }
+  .modal-body h4:first-child{ margin-top:0; }
+  .modal-body p{ color:var(--text-muted); font-size:14.5px; margin-bottom:8px; }
+  .modal-body ul{ margin:0 0 8px 18px; color:var(--text-muted); font-size:14.5px; }
+  .modal-body li{ margin-bottom:6px; }
+  .modal-body table{ width:100%; border-collapse:collapse; margin:8px 0 4px; font-size:13.5px; }
+  .modal-body th, .modal-body td{
+    text-align:left; padding:7px 10px;
+    border-bottom:1px solid var(--border);
+    color:var(--text-muted);
+  }
+  .modal-body th{ color:var(--text); font-family:var(--font-mono); font-size:11.5px; text-transform:uppercase; letter-spacing:0.04em; }
+  .modal-body strong{ color:var(--text); }
+  .modal-stat-line{ font-family:var(--font-mono); color:var(--amber); font-size:14px; }
+  .project-block{ margin-bottom:12px; }
+  .project-label{
+    font-family:var(--font-mono); font-size:11px;
+    color:var(--text-dim); text-transform:uppercase; letter-spacing:0.05em;
+    margin-bottom:4px; display:block;
+  }
+  .project-text{ color:var(--text-muted); font-size:14.5px; }
+  .project-shot{
+    margin-top:16px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    overflow:hidden;
+    background:var(--bg-elevated-2);
+  }
+  .project-shot img{
+    display:block;
+    width:100%;
+    height:auto;
+    transition:transform 0.3s ease;
+  }
+  .project-shot:hover img{ transform:scale(1.015); }
+
+  .project-stats{
+    display:flex; flex-wrap:wrap; gap:24px;
+    margin-top:16px;
+    padding-top:16px;
+    border-top:1px dashed var(--border);
+  }
+  .stat{ display:flex; flex-direction:column; }
+  .stat-num{
+    font-family:var(--font-mono); font-size:19px; font-weight:600;
+    color:var(--amber);
+  }
+  .stat-num.teal{ color:var(--teal); }
+  .stat-label{ font-size:11.5px; color:var(--text-dim); margin-top:2px; }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-item{
+    display:grid; grid-template-columns:140px 1fr; gap:24px;
+    padding:20px 0; border-top:1px solid var(--border);
+  }
+  .edu-item:first-child{ border-top:none; }
+  .edu-period{ font-family:var(--font-mono); font-size:12.5px; color:var(--text-dim); }
+  .edu-title{ font-weight:600; margin-bottom:4px; }
+  .edu-desc{ color:var(--text-muted); font-size:14px; }
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  .contact{ text-align:left; }
+  .contact-title{
+    font-family:var(--font-display);
+    font-size:clamp(28px,4vw,40px);
+    font-weight:700;
+    margin-bottom:20px;
+    max-width:560px;
+  }
+  .contact-query{
+    font-family:var(--font-mono);
+    font-size:14px;
+    color:var(--text-muted);
+    background:var(--bg-elevated);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:16px 18px;
+    margin-bottom:32px;
+    display:inline-block;
+  }
+  .contact-query .k{ color:var(--teal); }
+  .contact-query .s{ color:var(--amber); }
+  .contact-links{ display:flex; flex-wrap:wrap; gap:16px 32px; }
+  .contact-links a{
+    font-size:14.5px; color:var(--text);
+    border-bottom:1px solid var(--border);
+    padding-bottom:2px;
+    transition:border-color 0.2s, color 0.2s;
+  }
+  .contact-links a:hover, .contact-links a:focus-visible{ color:var(--amber); border-color:var(--amber); }
+  footer{
+    padding:28px 0 48px;
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--text-dim);
+  }
+
+  @media (max-width: 760px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .project-row{ grid-template-columns:1fr; }
+    .project-id{ display:flex; gap:10px; padding-top:0; }
+    .edu-item{ grid-template-columns:1fr; gap:6px; }
+    .wrap{ padding:0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <div class="nav-logo">sagar_singh.sql</div>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Available for data analyst roles</span>
+      <h1>Sagar <span>Singh</span></h1>
+      <div class="hero-role">Data Analyst — SQL · Python · Power BI · Excel</div>
+      <p class="hero-summary">
+        I turn raw transactional data into revenue decisions — engineering end-to-end SQL, Python, and Power BI pipelines across e-commerce, lending, and mobility data, at scale from 38K to 10M+ records.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#projects">View projects</a>
+        <a class="btn btn-secondary" href="mailto:sagarsingh.analyst@gmail.com">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="console">
+      <div class="console-bar">
+        <span class="console-dot"></span><span class="console-dot"></span><span class="console-dot"></span>
+        <span class="console-title">career_impact.sql</span>
+      </div>
+      <div class="console-body">
+        <div class="console-line" id="typedLine"></div>
+        <div class="console-result" id="resultBlock">
+          <div class="result-row"><span class="result-key">records_analyzed</span><span class="result-val amber">400,000+</span></div>
+          <div class="result-row"><span class="result-key">revenue_recoverable</span><span class="result-val amber">$700K+</span></div>
+          <div class="result-row"><span class="result-key">default_risk_segment</span><span class="result-val teal">13.82%</span></div>
+          <div class="result-row"><span class="result-key">largest_dataset_modeled</span><span class="result-val teal">10.3M rows</span></div>
+          <div class="result-row"><span class="result-key">yoy_growth_context</span><span class="result-val amber">258.88%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">Stack</span>
+      <h2 class="section-title">Technical skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Languages &amp; Libraries</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span><span class="skill-tag">Pandas</span>
+          <span class="skill-tag">NumPy</span><span class="skill-tag">Matplotlib</span>
+          <span class="skill-tag">Seaborn</span><span class="skill-tag">Plotly</span>
+          <span class="skill-tag">SQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>SQL Proficiency</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">MySQL</span><span class="skill-tag">CTEs</span>
+          <span class="skill-tag">Window Functions</span><span class="skill-tag">Subqueries</span>
+          <span class="skill-tag">Indexes</span><span class="skill-tag">Views</span>
+          <span class="skill-tag">Star Schema</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>BI &amp; Visualisation</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Power BI</span><span class="skill-tag">DAX</span>
+          <span class="skill-tag">Data Modelling</span><span class="skill-tag">Power Query</span>
+          <span class="skill-tag">Drill-through</span><span class="skill-tag">Excel</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Analytics Methods</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Funnel Analysis</span><span class="skill-tag">Cohort Analysis</span>
+          <span class="skill-tag">Customer Segmentation</span><span class="skill-tag">EDA</span>
+          <span class="skill-tag">KPI Reporting</span><span class="skill-tag">Data Cleaning</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">Portfolio</span>
+      <h2 class="section-title">Projects</h2>
+    </div>
+
+    <!-- Project 1 -->
+    <div class="project-row">
+      <div class="project-id">DS-<span class="n">01</span>
+        <div class="project-tools"><span>PYTHON</span><span>MYSQL</span><span>POWER BI</span></div>
+      </div>
+      <div>
+        <div class="project-title">E-Commerce Conversion Funnel Analysis</div>
+        <div class="project-block">
+          <span class="project-label">Problem</span>
+          <p class="project-text">An e-commerce platform had no visibility into where and why customers were dropping out of the purchase funnel, making it impossible to prioritise UX or marketing fixes.</p>
+        </div>
+        <div class="project-block">
+          <span class="project-label">Insight</span>
+          <p class="project-text">Identified a 50.91% payment-stage abandonment rate across 367K+ transactions — traced to mobile UX friction in three high-revenue markets — signalling checkout redesign as a higher-ROI lever than acquisition spend.</p>
+        </div>
+        <div class="project-shot"><img src="images/ecommerce-funnel.png" alt="Power BI executive summary for the e-commerce conversion funnel, showing revenue, funnel drop-off by stage, and revenue by device" loading="lazy"></div>
+        <div class="project-stats">
+          <div class="stat"><span class="stat-num">367K+</span><span class="stat-label">transactions analyzed</span></div>
+          <div class="stat"><span class="stat-num">50.91%</span><span class="stat-label">payment abandonment</span></div>
+          <div class="stat"><span class="stat-num teal">$700K+</span><span class="stat-label">recoverable revenue</span></div>
+        </div>
+        <div class="project-links">
+          <button class="details-btn" type="button" data-project="ds-01">View full case study →</button>
+          <a href="https://github.com/sagarsingh-analyst" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-row">
+      <div class="project-id">DS-<span class="n">02</span>
+        <div class="project-tools"><span>MYSQL</span><span>POWER BI</span></div>
+      </div>
+      <div>
+        <div class="project-title">Olist E-Commerce Sales &amp; Operations Analysis</div>
+        <div class="project-block">
+          <span class="project-label">Problem</span>
+          <p class="project-text">A multi-seller marketplace lacked a unified view of sales performance and delivery quality, making it hard to identify which operational failures were directly hurting seller ratings and repeat purchases.</p>
+        </div>
+        <div class="project-block">
+          <span class="project-label">Insight</span>
+          <p class="project-text">Uncovered that late deliveries directly suppress seller ratings below 4.0 — despite a 93.23% overall on-time rate — isolating a concentrated set of underperforming logistics routes as the primary reputation risk within a 258.88% YoY growth context.</p>
+        </div>
+        <div class="project-stats">
+          <div class="stat"><span class="stat-num">93.23%</span><span class="stat-label">on-time delivery rate</span></div>
+          <div class="stat"><span class="stat-num teal">258.88%</span><span class="stat-label">YoY growth</span></div>
+          <div class="stat"><span class="stat-num">&lt;4.0</span><span class="stat-label">rating threshold at risk</span></div>
+        </div>
+        <div class="project-links">
+          <button class="details-btn" type="button" data-project="ds-02">View full case study →</button>
+          <a href="https://github.com/sagarsingh-analyst" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project-row">
+      <div class="project-id">DS-<span class="n">03</span>
+        <div class="project-tools"><span>PYTHON</span><span>PLOTLY</span></div>
+      </div>
+      <div>
+        <div class="project-title">Bank Loan Portfolio Risk Analysis</div>
+        <div class="project-block">
+          <span class="project-label">Problem</span>
+          <p class="project-text">A lending portfolio with a 13.82% bad-loan rate lacked clarity on which borrower attributes were the strongest default predictors, limiting the accuracy of its underwriting model.</p>
+        </div>
+        <div class="project-block">
+          <span class="project-label">Insight</span>
+          <p class="project-text">Demonstrated that employment history outperforms loan purpose as a repayment predictor across 38K+ records — supporting a risk-score recalibration that could reduce default exposure without broadly tightening approval rates.</p>
+        </div>
+        <div class="project-stats">
+          <div class="stat"><span class="stat-num">38K+</span><span class="stat-label">loan records</span></div>
+          <div class="stat"><span class="stat-num teal">13.82%</span><span class="stat-label">bad-loan rate isolated</span></div>
+        </div>
+        <div class="project-links">
+          <button class="details-btn" type="button" data-project="ds-03">View full case study →</button>
+          <a href="https://github.com/sagarsingh-analyst" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 4: NYC Taxi -->
+    <div class="project-row">
+      <div class="project-id">DS-<span class="n">04</span>
+        <div class="project-tools"><span>MYSQL</span><span>PYTHON</span><span>POWER BI</span></div>
+      </div>
+      <div>
+        <div class="project-title">NYC Yellow Taxi Performance Analytics</div>
+        <div class="project-block">
+          <span class="project-label">Problem</span>
+          <p class="project-text">Three months of raw NYC TLC trip records needed to be turned into a decision-ready analytics product — spanning data engineering, hypothesis testing, demand forecasting, and stakeholder reporting.</p>
+        </div>
+        <div class="project-block">
+          <span class="project-label">Insight</span>
+          <p class="project-text">Found that borough economics differ structurally (Manhattan trips average ~2.5 miles vs. ~11 miles in Queens), that card payments tip ~24.9% vs. ~0% for cash, and that an ARIMA(2,1,3) model forecasts an ~11% pullback in daily trip volume over the next two weeks — despite month-over-month volume being statistically stable.</p>
+        </div>
+        <div class="project-shot"><img src="images/nyc-taxi.png" alt="NYC Yellow Taxi Power BI dashboard home page showing total trips, revenue, average fare, and navigation to Executive Summary, Operations, and Revenue & Behavior pages" loading="lazy"></div>
+        <div class="project-stats">
+          <div class="stat"><span class="stat-num">10.38M</span><span class="stat-label">trips cleaned &amp; modeled</span></div>
+          <div class="stat"><span class="stat-num teal">8.76%</span><span class="stat-label">forecast MAPE</span></div>
+          <div class="stat"><span class="stat-num">6</span><span class="stat-label">hypothesis tests run</span></div>
+        </div>
+        <div class="project-links">
+          <button class="details-btn" type="button" data-project="ds-04">View full case study →</button>
+          <a href="https://github.com/sagarsingh-analyst" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 5: Adult Income Predictor -->
+    <div class="project-row">
+      <div class="project-id">DS-<span class="n">05</span>
+        <div class="project-tools"><span>PYTHON</span><span>XGBOOST</span><span>STREAMLIT</span></div>
+      </div>
+      <div>
+        <div class="project-title">Adult Income Predictor — ML Web App</div>
+        <div class="project-block">
+          <span class="project-label">Problem</span>
+          <p class="project-text">Build an end-to-end, deployed classifier predicting whether an individual's income exceeds $50K from census demographic and employment data — usable by non-technical users, not just a notebook.</p>
+        </div>
+        <div class="project-block">
+          <span class="project-label">Insight</span>
+          <p class="project-text">Benchmarked five models with SMOTE-balanced training data; tuned XGBoost via GridSearchCV (160 fits) to 92.01% ROC-AUC and 74.23% recall on the minority (&gt;$50K) class, then shipped it as a live Streamlit app with a documented fairness/limitations section.</p>
+        </div>
+        <div class="project-shot"><img src="images/income-predictor.png" alt="Adult Income Predictor Streamlit app interface with input fields for work, education, and family info, and a prediction result panel" loading="lazy"></div>
+        <div class="project-stats">
+          <div class="stat"><span class="stat-num">92.01%</span><span class="stat-label">ROC-AUC</span></div>
+          <div class="stat"><span class="stat-num teal">85.52%</span><span class="stat-label">test accuracy</span></div>
+          <div class="stat"><span class="stat-num">160</span><span class="stat-label">CV fits tuned</span></div>
+        </div>
+        <div class="project-links">
+          <button class="details-btn" type="button" data-project="ds-05">View full case study →</button>
+          <a href="https://adult-income-predictor-4dqfcmscmmw767yk4asft8.streamlit.app" target="_blank" rel="noopener">Live demo →</a>
+          <a href="https://github.com/sagarsingh-analyst/Adult-Income-Predictor" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 6: HR Analytics -->
+    <div class="project-row">
+      <div class="project-id">DS-<span class="n">06</span>
+        <div class="project-tools"><span>EXCEL</span><span>DAX</span><span>PIVOT</span></div>
+      </div>
+      <div>
+        <div class="project-title">HR Analytics Dashboard — Employee Attrition</div>
+        <div class="project-block">
+          <span class="project-label">Problem</span>
+          <p class="project-text">HR leadership needed a clear view of who was leaving a 1,470-person workforce, why patterns emerged, and where retention effort would have the highest payoff.</p>
+        </div>
+        <div class="project-block">
+          <span class="project-label">Insight</span>
+          <p class="project-text">Found that Laboratory Technicians and Sales Executives account for nearly half of all attrition, that R&amp;D absorbs over half of departures despite high replacement cost, and that the 25–34 age cohort attrites at more than double the rate of any other age band.</p>
+        </div>
+        <div class="project-shot"><img src="images/hr-analytics.png" alt="HR Analytics Excel dashboard showing total employees, attrition rate, attrition by education, job role, department, age group, and marital status" loading="lazy"></div>
+        <div class="project-stats">
+          <div class="stat"><span class="stat-num">1,470</span><span class="stat-label">employees analyzed</span></div>
+          <div class="stat"><span class="stat-num teal">16.1%</span><span class="stat-label">attrition rate</span></div>
+          <div class="stat"><span class="stat-num">10</span><span class="stat-label">linked pivot views</span></div>
+        </div>
+        <div class="project-links">
+          <button class="details-btn" type="button" data-project="ds-06">View full case study →</button>
+          <a href="https://github.com/sagarsingh-analyst" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">Background</span>
+      <h2 class="section-title">Education</h2>
+    </div>
+    <div class="edu-item">
+      <div class="edu-period">AKTU, Lucknow</div>
+      <div>
+        <div class="edu-title">B.Tech — Mechanical Engineering</div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-period">Self-directed</div>
+      <div>
+        <div class="edu-title">Data Analytics — SQL · Python · Power BI</div>
+        <p class="edu-desc">Completed a structured, project-driven transition into data analytics — building production-quality pipelines, dashboards, and analytical frameworks independently across e-commerce, lending, and mobility domains.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div class="section-head">
+      <span class="section-tag">Get in touch</span>
+      <h2 class="contact-title">Have a dataset that needs answers? Let's talk.</h2>
+    </div>
+    <div class="contact-query">
+      <span class="k">SELECT</span> * <span class="k">FROM</span> sagar <span class="k">WHERE</span> status = <span class="s">'open_to_work'</span>;
+    </div>
+    <div class="contact-links">
+      <a href="mailto:sagarsingh.analyst@gmail.com">sagarsingh.analyst@gmail.com</a>
+      <a href="tel:+917835912480">+91-78359 12480</a>
+      <a href="https://linkedin.com/in/sagarsingh-analyst" target="_blank" rel="noopener">linkedin.com/in/sagarsingh-analyst</a>
+      <a href="https://github.com/sagarsingh-analyst" target="_blank" rel="noopener">github.com/sagarsingh-analyst</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Sagar Singh. Built with plain HTML, CSS &amp; JS.</div>
+</footer>
+
+<!-- ---------- MODAL ---------- -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal-header">
+      <div class="modal-heading" id="modalHeading"></div>
+      <button class="modal-close" id="modalClose" type="button">Close ✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ---------- CASE STUDY CONTENT ---------- -->
+<template id="tpl-ds-01">
+  <h4>Overview</h4>
+  <p>Built an end-to-end funnel analysis on top of an e-commerce platform's transaction data using Python, MySQL, and Power BI, to find exactly where and why customers were abandoning the purchase journey.</p>
+  <h4>The Problem</h4>
+  <p>The platform had no visibility into where customers dropped out of the funnel — page view → search → product view → add to cart → checkout → payment → confirmation — which made it impossible to prioritise UX fixes over marketing spend.</p>
+  <h4>Approach</h4>
+  <ul>
+    <li>Modeled the full funnel across 367K+ transactions and 7 stages, tracking drop-off percentage at each step.</li>
+    <li>Segmented drop-off by device (desktop, mobile, tablet) and by market/geography.</li>
+    <li>Built a Power BI report with drill-through filters by device, country, source, and category to let stakeholders isolate friction points themselves.</li>
+  </ul>
+  <h4>Key Findings</h4>
+  <ul>
+    <li>Payment stage had the single biggest drop-off — a 50.91% abandonment rate.</li>
+    <li>Mobile users underperformed desktop and tablet at nearly every stage of the funnel, pointing to mobile-specific UX friction.</li>
+    <li>The friction was concentrated in three high-revenue markets rather than spread evenly.</li>
+  </ul>
+  <h4>Business Impact</h4>
+  <p>Estimated $700K+ in recoverable revenue if payment-stage abandonment were brought in line with the rest of the funnel — framed as a case for prioritising checkout/UX redesign over additional acquisition spend.</p>
+  <h4>Tech Stack</h4>
+  <p class="modal-stat-line">Python · MySQL · Power BI</p>
+</template>
+
+<template id="tpl-ds-02">
+  <h4>Overview</h4>
+  <p>A sales and operations analysis of a multi-seller e-commerce marketplace (Olist), built in MySQL and Power BI, to connect delivery performance directly to seller reputation and growth.</p>
+  <h4>The Problem</h4>
+  <p>The marketplace lacked a single, unified view of sales performance and delivery quality — so it was difficult to tell which operational failures were actually hurting seller ratings and repeat purchase behavior, versus which were just noise.</p>
+  <h4>Approach</h4>
+  <ul>
+    <li>Combined order, delivery, and review data in MySQL to build a queryable operations layer.</li>
+    <li>Built a Power BI report linking on-time delivery performance to seller rating bands.</li>
+    <li>Broke delivery performance down by logistics route to find where failures were concentrated, rather than treating delivery quality as one aggregate metric.</li>
+  </ul>
+  <h4>Key Findings</h4>
+  <ul>
+    <li>Overall on-time delivery rate looked healthy at 93.23% — but late deliveries were shown to directly suppress seller ratings below the 4.0 threshold.</li>
+    <li>A concentrated set of underperforming logistics routes was identified as the primary reputation risk, not delivery performance broadly.</li>
+    <li>This was happening inside a 258.88% year-over-year growth period, meaning operational strain was scaling faster than the fixes.</li>
+  </ul>
+  <h4>Business Impact</h4>
+  <p>Gives operations leadership a specific, route-level target for intervention instead of a broad "improve delivery" directive — protecting seller ratings and repeat purchase rates during a high-growth period.</p>
+  <h4>Tech Stack</h4>
+  <p class="modal-stat-line">MySQL · Power BI</p>
+</template>
+
+<template id="tpl-ds-03">
+  <h4>Overview</h4>
+  <p>A risk analysis of a bank's loan portfolio using Python and Plotly, aimed at identifying which borrower attributes actually predict default — to support a more accurate underwriting model.</p>
+  <h4>The Problem</h4>
+  <p>The portfolio had a 13.82% bad-loan rate, and it wasn't clear which borrower attributes were the strongest predictors of default — limiting how precisely the underwriting model could price and approve risk.</p>
+  <h4>Approach</h4>
+  <ul>
+    <li>Ran exploratory data analysis across 38K+ loan records, examining borrower attributes including employment history, loan purpose, income, and repayment status.</li>
+    <li>Compared the predictive strength of employment history against loan purpose — the attribute conventionally leaned on most heavily in underwriting.</li>
+    <li>Visualized default patterns across borrower segments using Plotly to make the risk drivers interpretable for a non-technical audience.</li>
+  </ul>
+  <h4>Key Findings</h4>
+  <ul>
+    <li>Employment history outperforms loan purpose as a predictor of repayment.</li>
+    <li>This holds consistently across the 38K+ record sample, not just in a subset.</li>
+  </ul>
+  <h4>Business Impact</h4>
+  <p>Supports a risk-score recalibration that weights employment history more heavily — offering a way to reduce portfolio default exposure without broadly tightening approval rates (which would also cut good borrowers).</p>
+  <h4>Tech Stack</h4>
+  <p class="modal-stat-line">Python · Plotly</p>
+</template>
+
+<template id="tpl-ds-04">
+  <h4>Overview</h4>
+  <p>An end-to-end analytics pipeline on three months of NYC TLC Yellow Taxi trip records — covering data engineering, SQL analytics, statistical hypothesis testing, time-series forecasting, and a 4-page Power BI dashboard. Final cleaned dataset: 10,384,737 trips (Jan 1 – Mar 31, 2026).</p>
+  <h4>Data Pipeline</h4>
+  <ul>
+    <li>Bulk-loaded ~10.4M+ raw trip records into MySQL 8.0 via <code>LOAD DATA LOCAL INFILE</code>, joined against the official TLC zone lookup table.</li>
+    <li>Cleaned the data: removed zero/negative fares, fares exceeding total amount, distances outside 0–100 miles, durations outside 1 min–6 hrs, and unknown zone codes.</li>
+    <li>Built 12 production-style SQL queries covering trend, growth, zone economics, demand patterns, and anomaly detection.</li>
+  </ul>
+  <h4>Statistical Findings</h4>
+  <table>
+    <tr><th>Test</th><th>Result</th><th>Takeaway</th></tr>
+    <tr><td>Weekday vs weekend revenue</td><td>Significant, negligible effect</td><td>No case for weekend-specific pricing</td></tr>
+    <tr><td>Tip % by payment type</td><td>Significant, small effect</td><td>Card trips tip ~24.9% vs ~0% for cash</td></tr>
+    <tr><td>Trip distance by borough</td><td>Significant, large effect</td><td>Queens ~11mi vs Manhattan ~2.5mi trips</td></tr>
+    <tr><td>Feb vs Mar volume</td><td>Not significant after correction</td><td>Volume is stable short-term</td></tr>
+    <tr><td>Fare normality</td><td>Non-normal (right-skewed)</td><td>Report median fare, not mean</td></tr>
+    <tr><td>Payment pref. by borough</td><td>Significant, small effect</td><td>Tune cash acceptance locally</td></tr>
+  </table>
+  <h4>Demand Forecast</h4>
+  <p>STL decomposition + ADF stationarity test, then an ARIMA vs SARIMA grid search by AIC. Winning model: <strong>ARIMA(2,1,3)</strong>, MAPE ≈ 8.76%, outperforming the best seasonal SARIMA model (MAPE ≈ 13.1%). Forecast: an ~11% pullback in daily trip volume over the next 14 days versus the recent baseline.</p>
+  <h4>Key Insights</h4>
+  <ul>
+    <li>JFK is the single highest-revenue pickup zone; the top 10 of 259 zones account for 37.9% of total revenue.</li>
+    <li>Saturday is the busiest day; 6 PM is the peak hour (~117K trips in that hour bucket).</li>
+    <li>Borough economics differ structurally — Manhattan is short/frequent, Queens is long/less frequent — a large statistical effect, meaning fleet allocation should genuinely differ by borough.</li>
+  </ul>
+  <h4>Dashboard</h4>
+  <p>4-page Power BI report — Home, Executive Summary, Operations (Demand View), and Revenue &amp; Behavior — covering 10.38M trips, $308.76M revenue, $29.73 average fare, and 3.43 mile average trip distance.</p>
+  <h4>Tech Stack</h4>
+  <p class="modal-stat-line">MySQL 8.0 · Python (pandas, statsmodels, scikit-learn) · Power BI (DAX, Power Query)</p>
+</template>
+
+<template id="tpl-ds-05">
+  <h4>Overview</h4>
+  <p>An end-to-end, deployed ML web app predicting whether an individual's annual income exceeds $50K, built on the UCI Adult Census dataset (~48,842 rows) and shipped as a live Streamlit app rather than staying a notebook exercise.</p>
+  <h4>Pipeline</h4>
+  <ul>
+    <li>9 engineered features (age groups, capital net position, work-life ratio, education tiers, age×education interaction, etc.) derived from the 14 raw census features.</li>
+    <li>Dropped features that added noise or encoded risk without predictive value: <code>fnlwgt</code>, <code>native-country</code> (90%+ US), <code>race</code> (avoided encoding a protected attribute directly).</li>
+    <li>Applied SMOTE to the training set only (to fix a ~3:1 class imbalance) — left the test set untouched to reflect real-world distribution.</li>
+  </ul>
+  <h4>Model Comparison</h4>
+  <table>
+    <tr><th>Model</th><th>Accuracy</th><th>ROC-AUC</th></tr>
+    <tr><td>Logistic Regression</td><td>79.73%</td><td>89.64%</td></tr>
+    <tr><td>Random Forest</td><td>82.15%</td><td>91.29%</td></tr>
+    <tr><td>SVM (RBF)</td><td>84.69%</td><td>90.17%</td></tr>
+    <tr><td><strong>XGBoost (selected)</strong></td><td><strong>85.52%</strong></td><td><strong>92.01%</strong></td></tr>
+    <tr><td>Gradient Boosting</td><td>85.22%</td><td>92.35%</td></tr>
+  </table>
+  <p>Tuned via GridSearchCV — 5-fold stratified CV, 32 candidates, 160 total fits. Best CV F1: 0.9028.</p>
+  <h4>Why XGBoost</h4>
+  <p>Gradient Boosting had a marginally higher F1, but XGBoost had better CV stability and significantly faster training — the better choice for a production app where inference speed and reliability matter.</p>
+  <h4>Known Limitations (disclosed in-app)</h4>
+  <ul>
+    <li>Dataset reflects 1994 census data — the $50K threshold isn't inflation-adjusted.</li>
+    <li>Uses <code>sex</code> as a predictive feature; no formal fairness audit has been run, so it should not be used for consequential decisions like credit or hiring.</li>
+    <li>Scope restricted to US residents (native_country hardcoded).</li>
+  </ul>
+  <h4>Tech Stack</h4>
+  <p class="modal-stat-line">Python · scikit-learn · XGBoost · imbalanced-learn (SMOTE) · Streamlit · SHAP</p>
+</template>
+
+<template id="tpl-ds-06">
+  <h4>Overview</h4>
+  <p>An Excel workbook analyzing employee attrition across a 1,470-person workforce, built for HR and business leaders to see who is leaving, why patterns emerge, and where retention effort has the highest payoff.</p>
+  <h4>Workbook Structure</h4>
+  <ul>
+    <li><strong>KPI</strong> sheet — headcount, attrition count, average age, attrition rate, for executive reporting at a glance.</li>
+    <li>Segmented sheets breaking attrition down by education, job role, age band, department, and marital status.</li>
+    <li>A <strong>rating</strong> sheet tracking average job satisfaction as a leading indicator of future attrition risk.</li>
+  </ul>
+  <h4>Key Findings</h4>
+  <ul>
+    <li>Laboratory Technicians (62) and Sales Executives (57) are the highest-attrition roles — together explaining a large share of all departures.</li>
+    <li>R&amp;D absorbs ~56% of all attrition, Sales ~39%, HR ~5% — concerning given the high replacement cost of specialised R&amp;D roles.</li>
+    <li>The 25–34 age cohort attrites far more than any other age band (112 of 237 total departures).</li>
+    <li>Employees with Bachelor's degrees leave at a higher rate than those with advanced or doctoral degrees — possibly reflecting compensation misalignment or stronger external market demand for that group.</li>
+    <li>Average job satisfaction sits at ~2.6 of 5 — a moderate dissatisfaction baseline that likely contributes to the 16.1% attrition rate.</li>
+  </ul>
+  <h4>Recommendation</h4>
+  <p>Prioritise retention initiatives — career pathing, compensation review, workload audits — specifically for early-career (25–34) employees in Lab Technician and Sales Executive roles within R&amp;D, rather than a workforce-wide retention program.</p>
+  <h4>Tech Stack</h4>
+  <p class="modal-stat-line">Excel · Pivot Tables · DAX-style KPI measures</p>
+</template>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var query = "SELECT records_analyzed, revenue_recoverable, default_risk_segment\nFROM   sagar_singh.career_impact\nWHERE  domain IN ('ecommerce','lending','mobility');";
+  var el = document.getElementById('typedLine');
+  var resultBlock = document.getElementById('resultBlock');
+  var i = 0;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function highlight(text){
+    return text
+      .replace(/\b(SELECT|FROM|WHERE|IN)\b/g, '<span class="console-kw">$1</span>')
+      .replace(/('[^']*')/g, '<span class="console-str">$1</span>');
+  }
+
+  function typeStep(){
+    if(i <= query.length){
+      el.innerHTML = highlight(query.slice(0, i)) + '<span class="cursor"></span>';
+      i++;
+      setTimeout(typeStep, 18);
+    } else {
+      el.innerHTML = highlight(query);
+      setTimeout(function(){ resultBlock.classList.add('show'); }, 300);
+    }
+  }
+
+  if(reduceMotion){
+    el.innerHTML = highlight(query);
+    resultBlock.classList.add('show');
+  } else {
+    typeStep();
+  }
+
+  // ---------- MODAL LOGIC ----------
+  var overlay = document.getElementById('modalOverlay');
+  var modalHeading = document.getElementById('modalHeading');
+  var modalBody = document.getElementById('modalBody');
+  var modalClose = document.getElementById('modalClose');
+  var lastFocused = null;
+
+  var titles = {
+    'ds-01': 'E-Commerce Conversion Funnel Analysis',
+    'ds-02': 'Olist E-Commerce Sales & Operations Analysis',
+    'ds-03': 'Bank Loan Portfolio Risk Analysis',
+    'ds-04': 'NYC Yellow Taxi Performance Analytics',
+    'ds-05': 'Adult Income Predictor — ML Web App',
+    'ds-06': 'HR Analytics Dashboard — Employee Attrition'
+  };
+
+  function openModal(projectId){
+    var tpl = document.getElementById('tpl-' + projectId);
+    if(!tpl) return;
+    lastFocused = document.activeElement;
+    modalHeading.textContent = titles[projectId] || 'Project details';
+    modalBody.innerHTML = tpl.innerHTML;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    modalClose.focus();
+  }
+
+  function closeModal(){
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    if(lastFocused) lastFocused.focus();
+  }
+
+  document.querySelectorAll('.details-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      openModal(btn.getAttribute('data-project'));
+    });
+  });
+
+  modalClose.addEventListener('click', closeModal);
+  overlay.addEventListener('click', function(e){
+    if(e.target === overlay) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+  });
+</script>
+
+</body>
+</html>
